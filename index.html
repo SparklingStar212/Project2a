@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+  <nav class="px-5 py-3">
+    <div class="d-flex align-items-center ps-5">
+      <img src="images/brand-logo.png" alt="" width="35px">
+      <img src="images/brand-name.png" alt="" width="100px">
+    </div>
+    <!-- <div class="">
+      <div id="google_translate_element" class="d-none"></div>
+      <select id="customLangSelect">
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+        <option value="de">Deutsch</option>
+        <option value="zh-CN">中文 (简体)</option>
+        <option value="ja">日本語</option>
+        <option value="ru">Русский</option>
+        <option value="ar">العربية</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ko">한국어</option>
+        <option value="ja">日本語</option>
+      </select>
+    </div> -->
+  </nav>
+
+  <div id="google_translate_element" style="display:none;"></div>
+
+  <select id="customLangSelect">
+    <option value="en">English</option>
+    <option value="fr">Français</option>
+    <option value="es">Español</option>
+    <option value="de">Deutsch</option>
+    <option value="zh-CN">中文 (简体)</option>
+    <option value="ja">日本語</option>
+    <option value="ru">Русский</option>
+    <option value="ar">العربية</option>
+    <option value="hi">हिन्दी</option>
+    <option value="ko">한국어</option>
+  </select>
+
+  <h1 id="headline">Learn Languages the Fun Way!</h1>
+  <p id="subtext">Start your language journey today.</p>
+  <button id="cta">Join for Free</button>
+
+<script>
+const dropdown = document.getElementById('customLangSelect');
+
+dropdown.addEventListener('change', (e) => {
+  const lang = e.target.value;
+  const url = encodeURIComponent(window.location.href);
+  if (lang === 'en') return; // default, do nothing
+  window.location.href = `https://translate.google.com/translate?sl=en&tl=${lang}&u=${url}`;
+});
+</script>
+
+
+
+
+
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="script.js"></script>
+
+</html>

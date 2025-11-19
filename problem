@@ -1,0 +1,48 @@
+<!-- <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        { pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE },
+        'google_translate_element'
+      );
+    }
+  </script> -->
+  <script type="text/javascript"
+    src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        { pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE },
+        'google_translate_element'
+      );
+    }
+
+    // Wait until Google Translate dropdown is ready
+    function waitForTranslate() {
+      const gtSelect = document.querySelector('.goog-te-combo');
+      if (!gtSelect) {
+        setTimeout(waitForTranslate, 500); // check every 0.5s
+      } else {
+        setupCustomDropdown(gtSelect);
+      }
+    }
+
+    // Link your custom dropdown to the hidden Google Translate select
+    function setupCustomDropdown(gtSelect) {
+      const customSelect = document.getElementById('customLangSelect');
+
+      customSelect.addEventListener('change', (e) => {
+        const lang = e.target.value;
+        gtSelect.value = lang;            // set Google Translate to chosen language
+        gtSelect.dispatchEvent(new Event('change')); // trigger translation
+      });
+    }
+
+    // Load Google Translate script
+    var script = document.createElement('script');
+    script.src = "//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    document.body.appendChild(script);
+
+    // Start waiting for the widget to be ready
+    waitForTranslate();
+  </script>
