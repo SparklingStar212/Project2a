@@ -1,6 +1,6 @@
 const courses = () => {
   setTimeout(() => {
-    window.location.href = "courses.html";
+    window.location.href = "landing-page/courses.html";
   }, 800);
 };
 
@@ -35,7 +35,6 @@ document.addEventListener('DOMContentLoaded', () => {
     open ? closeList() : openList();
   });
 
-  // Click an option
   options.forEach((opt) => {
     opt.tabIndex = 0;
     opt.addEventListener('click', () => {
@@ -45,20 +44,18 @@ document.addEventListener('DOMContentLoaded', () => {
       closeList();
 
       const value = opt.dataset.value || '';
-      // If a global doGTranslate function exists, call it with a fake object similar to <select>
       if (typeof window.doGTranslate === 'function') {
         try {
           window.doGTranslate({ value });
         } catch (e) {
-          // swallow errors from external function
         }
       }
 
-      // dispatch change event on container for other code
+      
       g.dispatchEvent(new CustomEvent('change', { detail: { value } }));
     });
 
-    // keyboard navigation on options
+    
     opt.addEventListener('keydown', (e) => {
       const idx = options.indexOf(opt);
       if (e.key === 'ArrowDown') {
@@ -76,12 +73,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // close on outside click
+  
   document.addEventListener('click', (e) => {
     if (!g.contains(e.target)) closeList();
   });
 
-  // open with keyboard (down key) on button
   btn.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
@@ -90,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Keyboard paging (PageUp/PageDown/Home/End) and ensure focused option scrolls into view
+  
   function getStepCount() {
     if (!options.length) return 5;
     const optRect = options[0].getBoundingClientRect();
@@ -123,35 +119,33 @@ document.addEventListener('DOMContentLoaded', () => {
       last.focus();
       last.scrollIntoView({ block: 'end' });
     } else {
-      // let option-level handlers deal with ArrowUp/Down/Enter
+      
     }
   });
 
-  // When an option receives focus (via keyboard), ensure it is visible
+  
   options.forEach(opt => {
     opt.addEventListener('focus', () => {
       opt.scrollIntoView({ block: 'nearest' });
     });
   });
 
-  // Allow footer language links (class .lang-links) to control the dropdown
+  
   function normalizeCode(code) {
     if (!code) return '';
     if (code.toLowerCase() === 'zh') return 'zh-CN';
     return code;
   }
 
-  // Set language by short code (e.g. 'fr', 'zh', 'es')
+  
   window.setGTranslateLanguage = function (code) {
     const mapped = normalizeCode(code);
     const value = 'en|' + mapped;
-    // try to find matching option
+    
     const match = options.find(o => (o.dataset.value === value) || (o.dataset.value && o.dataset.value.endsWith('|' + mapped)));
     if (match) {
-      // simulate selection
       match.click();
     } else {
-      // fallback: call translator directly and update label
       selectedDisplay.textContent = code || 'Select Language';
       if (typeof window.doGTranslate === 'function') {
         window.doGTranslate({ value });
@@ -159,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  // attach handlers to footer language links
+  
   document.querySelectorAll('.lang-links').forEach(link => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
@@ -169,11 +163,9 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-// Simple local translator (no external API).
-// Accepts either a string like "en|fr" or an object with a `value` property.
 window.doGTranslate = function (input) {
   const raw = (typeof input === 'string') ? input : (input && input.value) ? input.value : '';
-  // raw format is "src|target"; e.g. "en|fr". If empty or target is empty -> reset to English
+  
   const parts = (raw || '').split('|');
   const target = parts[1] || 'en';
 
@@ -322,17 +314,16 @@ window.doGTranslate = function (input) {
 
   const dict = translations[target] || translations['en'];
 
-  // set document language and direction
   document.documentElement.lang = target === '' ? 'en' : (target === 'zh-CN' ? 'zh' : target.split('-')[0]);
   document.documentElement.dir = (target === 'ar') ? 'rtl' : 'ltr';
 
-  // apply translations to elements with data-i18n
+  
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (dict[key]) {
       el.textContent = dict[key];
     } else {
-      // fallback to English if missing
+      
       el.textContent = translations['en'][key] || el.textContent;
     }
   });
