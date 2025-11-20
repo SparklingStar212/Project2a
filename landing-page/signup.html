@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account — LinguaPlay</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+  <nav class="container px-lg-5 py-3 d-flex align-items-center justify-content-between">
+    <div class="brand d-flex align-items-center" onclick="home()">
+      <img src="../images/brand-logo.png" alt="Logo" width="35">
+      <img src="../images/brand-name.png" alt="LinguaPlay" width="100" class="mt-2">
+    </div>
+
+    <div>
+      <a href="index.html" class="btn btn-outline-secondary btn-sm">Home</a>
+    </div>
+  </nav>
+
+  <main class="auth-container">
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <div class="brand">
+          <img src="../images/brand-logo.png" alt="logo" width="40">
+          <div>
+            <h2 class="m-0">Create account</h2>
+            <p class="text-muted small">Set up your LinguaPlay account — it only takes a minute.</p>
+          </div>
+        </div>
+
+        <form class="auth-form" action="#" method="post" novalidate>
+          <div class="mb-3">
+            <label for="name" class="form-label">Full name</label>
+            <input id="name" name="name" type="text" class="form-control" placeholder="Your full name">
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input id="email" name="email" type="email" class="form-control" placeholder="you@example.com">
+          </div>
+
+          <div class="row g-2">
+            <div class="col-6">
+              <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input id="password" name="password" type="password" class="form-control"
+                  placeholder="Create a password">
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="mb-3">
+                <label for="confirmPassword" class="form-label">Confirm</label>
+                <input id="confirmPassword" name="confirmPassword" type="password" class="form-control"
+                  placeholder="Confirm password">
+              </div>
+            </div>
+          </div>
+
+
+
+          <div class="mt-3">
+            <button type="submit" class="btn btn-danger w-100">Create account</button>
+          </div>
+
+          <div class="or-divider">or</div>
+
+        </form>
+        <div class="social-row">
+          <button type="button" class="social-btn social-google"><img src="" class="icon" alt="">Continue with
+            Google</button>
+          <button type="button" class="social-btn social-apple"><img src="" class="icon" alt="">Continue with Apple</button>
+          <button type="button" class="social-btn social-facebook"><img src="" class="icon" alt="">Continue with
+            Facebook</button>
+        </div>
+        <div class="auth-footer">
+          <p class="mb-0">Already have an account? <a href="signin.html">Sign in</a></p>
+        </div>
+
+      </div>
+
+
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+    </script>
+  <script src="auth.js"></script>
+</body>
+
+</html>

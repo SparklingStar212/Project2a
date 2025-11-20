@@ -1,0 +1,28 @@
+.hero-btn-1{
+  color: orangered !important;
+  border-color: orangered !important;
+}
+.btn-2{
+  color: white !important;
+  border-color: orangered !important;
+}
+.hero-btn-1:hover{
+  /* background-color: orangered !important; */
+  color: green !important;
+  border-color: green !important;
+}
+.hero-btn-2:hover{
+  border-color: green !important;
+  background-color: green !important;
+  /* color: orangered !important; */
+}
+.hero-btn-1, .hero-btn-2{
+  transition: background-color 0.3s, color 0.3s;
+}
+.card{
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover{
+  transform: translateY(-10px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
